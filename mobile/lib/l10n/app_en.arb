@@ -1,0 +1,16 @@
+{
+  "@@locale": "en",
+  "appName": "VPN App",
+  "connect": "Connect",
+  "disconnect": "Disconnect",
+  "connecting": "Connecting…",
+  "connected": "Connected",
+  "free": "Free",
+  "premium": "Premium",
+  "settings": "Settings",
+  "servers": "Servers",
+  "searchServers": "Search servers",
+  "noAds": "No ads",
+  "maintenance": "Under maintenance",
+  "updateRequired": "Update required"
+}

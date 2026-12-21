@@ -1,0 +1,140 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  SUPER_ADMIN
+  ADMIN
+}
+
+enum Tier {
+  FREE
+  PREMIUM
+}
+
+enum Protocol {
+  OPENVPN
+  WIREGUARD
+}
+
+enum SourceType {
+  VPNGATE
+  MANUAL
+}
+
+enum AdsPlatform {
+  ANDROID
+  IOS
+}
+
+model Admin {
+  id           String   @id @default(uuid())
+  email        String   @unique
+  passwordHash String
+  role         Role     @default(ADMIN)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model User {
+  id             String          @id @default(uuid())
+  deviceId       String          @unique
+  email          String?         @unique
+  tier           Tier            @default(FREE)
+  premiumUntil   DateTime?
+  createdAt      DateTime        @default(now())
+  updatedAt      DateTime        @updatedAt
+  connectionLogs ConnectionLog[]
+}
+
+model Server {
+  id            String        @id @default(uuid())
+  name          String
+  country       String
+  countryCode   String
+  ip            String        @unique
+  port          Int?
+  protocol      Protocol      @default(OPENVPN)
+  config        String        @db.Text
+  username      String?
+  password      String?
+  tier          Tier          @default(FREE)
+  source        SourceType    @default(VPNGATE)
+  isActive      Boolean       @default(true)
+  latencyMs     Int?
+  load          Int?
+  speedMbps     Float?
+  lastCheckedAt DateTime?
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+  connectionLogs ConnectionLog[]
+
+  @@index([tier, isActive])
+  @@index([countryCode])
+}
+
+model ServerSource {
+  id                String    @id @default(uuid())
+  name              String    @unique
+  type              SourceType
+  isEnabled         Boolean   @default(true)
+  syncIntervalMin   Int       @default(60)
+  // Comma-separated country codes to import, null = every country
+  countryFilter     String?
+  lastSyncAt        DateTime?
+  lastImportedCount Int?
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
+}
+
+model AdsConfig {
+  id                      String      @id @default(uuid())
+  platform                AdsPlatform @unique
+  adsEnabled              Boolean     @default(true)
+  appId                   String
+  bannerId                String?
+  interstitialId          String?
+  rewardedId              String?
+  nativeId                String?
+  appOpenId               String?
+  interstitialIntervalSec Int         @default(300)
+  updatedAt               DateTime    @updatedAt
+}
+
+model AppConfig {
+  id                 String   @id @default(uuid())
+  minVersion         String   @default("1.0.0")
+  maintenanceMode    Boolean  @default(false)
+  maintenanceMessage String?  @db.Text
+  privacyUrl         String?
+  termsUrl           String?
+  updatedAt          DateTime @updatedAt
+}
+
+model Plan {
+  id           String   @id @default(uuid())
+  name         String
+  price        Decimal  @db.Decimal(10, 2)
+  durationDays Int
+  isActive     Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model ConnectionLog {
+  id             String    @id @default(uuid())
+  userId         String
+  serverId       String?
+  connectedAt    DateTime  @default(now())
+  disconnectedAt DateTime?
+  user           User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  server         Server?   @relation(fields: [serverId], references: [id], onDelete: SetNull)
+
+  @@index([userId, connectedAt])
+  @@index([serverId, connectedAt])
+}

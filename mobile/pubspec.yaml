@@ -1,0 +1,37 @@
+name: vpn_app
+description: VPN mobile app (Flutter)
+publish_to: "none"
+version: 1.0.0+1
+
+environment:
+  sdk: ">=3.4.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_riverpod: ^2.5.1
+  go_router: ^14.6.2
+  dio: ^5.7.0
+  google_mobile_ads: ^5.2.0
+  # VPN plugin wrapped behind an interface in lib/features/vpn/vpn_service.dart.
+  axevpn_flutter: ^3.1.0
+  shared_preferences: ^2.3.3
+  flutter_secure_storage: ^9.2.2
+  flutter_animate: ^4.5.0
+  shimmer: ^3.0.0
+  cached_network_image: ^3.4.1
+  in_app_purchase: ^3.2.1
+  google_fonts: ^6.2.1
+  url_launcher: ^12.0.2
+  package_info_plus: ^8.0.2
+  share_plus: ^10.0.2
+  uuid: ^4.5.1
+  intl: ^0.19.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+
+flutter:
+  uses-material-design: true

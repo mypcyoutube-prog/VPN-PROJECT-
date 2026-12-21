@@ -1,0 +1,16 @@
+{
+  "@@locale": "bn",
+  "appName": "ভিপিএন অ্যাপ",
+  "connect": "কানেক্ট",
+  "disconnect": "ডিসকানেক্ট",
+  "connecting": "কানেক্ট হচ্ছে…",
+  "connected": "কানেক্টেড",
+  "free": "ফ্রি",
+  "premium": "প্রিমিয়াম",
+  "settings": "সেটিংস",
+  "servers": "সারভার",
+  "searchServers": "সারভার খুঁজুন",
+  "noAds": "বিজ্ঞাপন নেই",
+  "maintenance": "রক্ষণাবেক্ষণ চলছে",
+  "updateRequired": "আপডেট প্রয়োজন"
+}
