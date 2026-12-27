@@ -101,33 +101,35 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
           ),
         ),
         child: SafeArea(
-          child: Column(
-            children: [
-              const SizedBox(height: 16),
-              const SelectedServerCard(),
-              const SizedBox(height: 24),
-              ConnectButton(status: vpn.status, onPressed: _toggleConnection),
-              const SizedBox(height: 16),
-              Text(
-                vpn.status == VpnStatus.connected
-                    ? AppStrings.t('connected')
-                    : vpn.status == VpnStatus.connecting
-                        ? AppStrings.t('connecting')
-                        : AppStrings.t('connect'),
-                style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
-              ),
-              if (vpn.error != null) ...[
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.symmetric(vertical: 16),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                const SelectedServerCard(),
+                const SizedBox(height: 24),
+                ConnectButton(status: vpn.status, onPressed: _toggleConnection),
+                const SizedBox(height: 16),
+                Text(
+                  vpn.status == VpnStatus.connected
+                      ? AppStrings.t('connected')
+                      : vpn.status == VpnStatus.connecting
+                          ? AppStrings.t('connecting')
+                          : AppStrings.t('connect'),
+                  style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
+                ),
+                if (vpn.error != null) ...[
+                  const SizedBox(height: 8),
+                  Text(vpn.error!, style: const TextStyle(color: AppColors.error)),
+                ],
                 const SizedBox(height: 8),
-                Text(vpn.error!, style: const TextStyle(color: AppColors.error)),
+                const ConnectionTimer(),
+                const SizedBox(height: 16),
+                const SpeedCard(),
+                const SizedBox(height: 16),
+                const BannerAdWidget(),
               ],
-              const SizedBox(height: 8),
-              const ConnectionTimer(),
-              const SizedBox(height: 16),
-              const SpeedCard(),
-              const Spacer(),
-              const BannerAdWidget(),
-              const SizedBox(height: 8),
-            ],
+            ),
           ),
         ),
       ),
