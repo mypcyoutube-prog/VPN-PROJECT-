@@ -1,4 +1,5 @@
-import 'package:axevpn_flutter/openvpn_flutter.dart';
+import 'dart:async';
+import 'package:axevpn_flutter/openvpn_flutter.dart' as axevpn;
 import '../servers/data/server_config_model.dart';
 import 'vpn_status.dart';
 
@@ -18,7 +19,7 @@ class VpnPluginService implements VpnService {
     this.iosLocalizedDescription,
     this.iosGroupIdentifier,
   }) {
-    _openVpn = OpenVPN(
+    _openVpn = axevpn.OpenVPN(
       onVpnStageChanged: (stage, raw) => _setStatus(_mapStage(stage)),
     );
   }
@@ -28,7 +29,7 @@ class VpnPluginService implements VpnService {
   final String? iosLocalizedDescription;
   final String? iosGroupIdentifier;
 
-  late final OpenVPN _openVpn;
+  late final axevpn.OpenVPN _openVpn;
   final _statusController = StreamController<VpnStatus>.broadcast();
   VpnStatus _status = VpnStatus.disconnected;
 
@@ -43,12 +44,13 @@ class VpnPluginService implements VpnService {
     _statusController.add(value);
   }
 
-  VpnStatus _mapStage(VPNStage stage) {
-    if (stage == VPNStage.connected) return VpnStatus.connected;
-    if (stage == VPNStage.error || stage == VPNStage.denied) {
+  VpnStatus _mapStage(axevpn.VPNStage stage) {
+    if (stage == axevpn.VPNStage.connected) return VpnStatus.connected;
+    if (stage == axevpn.VPNStage.error || stage == axevpn.VPNStage.denied) {
       return VpnStatus.error;
     }
-    if (stage == VPNStage.disconnected || stage == VPNStage.exiting) {
+    if (stage == axevpn.VPNStage.disconnected ||
+        stage == axevpn.VPNStage.exiting) {
       return VpnStatus.disconnected;
     }
     return VpnStatus.connecting;

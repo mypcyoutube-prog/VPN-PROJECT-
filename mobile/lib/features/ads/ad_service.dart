@@ -4,6 +4,20 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'ads_config_model.dart';
 
+const _androidTestAdUnitIds = {
+  'native': 'ca-app-pub-3940256099942544/2247696110',
+  'banner': 'ca-app-pub-3940256099942544/6300978111',
+  'interstitial': 'ca-app-pub-3940256099942544/1033173712',
+  'rewarded': 'ca-app-pub-3940256099942544/5224354917',
+};
+
+const _iosTestAdUnitIds = {
+  'native': 'ca-app-pub-3940256099942544/3986624511',
+  'banner': 'ca-app-pub-3940256099942544/2934735716',
+  'interstitial': 'ca-app-pub-3940256099942544/4411468910',
+  'rewarded': 'ca-app-pub-3940256099942544/1712485313',
+};
+
 class AdService {
   AdsConfigModel? _config;
   bool _premium = false;
@@ -28,6 +42,11 @@ class AdService {
 
   void setPremium(bool value) => _premium = value;
 
+  String _testAdUnitId(String type) =>
+      defaultTargetPlatform == TargetPlatform.iOS
+          ? _iosTestAdUnitIds[type]!
+          : _androidTestAdUnitIds[type]!;
+
   String _adUnitId(String? id, String testId) {
     // Debug builds and test configs always use Google test IDs.
     if (kDebugMode || _config?.isTestMode == true || id == null || id.isEmpty) {
@@ -38,13 +57,13 @@ class AdService {
 
   String? nativeAdUnitId() {
     if (!shouldShowAds) return null;
-    return _adUnitId(_config!.nativeId, NativeAd.testAdUnitId);
+    return _adUnitId(_config!.nativeId, _testAdUnitId('native'));
   }
 
   BannerAd? createBannerAd() {
     if (!shouldShowAds) return null;
     final ad = BannerAd(
-      adUnitId: _adUnitId(_config!.bannerId, BannerAd.testAdUnitId),
+      adUnitId: _adUnitId(_config!.bannerId, _testAdUnitId('banner')),
       size: AdSize.banner,
       request: const AdRequest(),
       listener: BannerAdListener(
@@ -66,7 +85,7 @@ class AdService {
 
     final completer = Completer<void>();
     await InterstitialAd.load(
-      adUnitId: _adUnitId(_config!.interstitialId, InterstitialAd.testAdUnitId),
+      adUnitId: _adUnitId(_config!.interstitialId, _testAdUnitId('interstitial')),
       request: const AdRequest(),
       adLoadCallback: InterstitialAdLoadCallback(
         onAdLoaded: (ad) {
@@ -91,9 +110,9 @@ class AdService {
     final completer = Completer<bool>();
 
     await RewardedAd.load(
-      adUnitId: _adUnitId(_config!.rewardedId, RewardedAd.testAdUnitId),
+      adUnitId: _adUnitId(_config!.rewardedId, _testAdUnitId('rewarded')),
       request: const AdRequest(),
-      adLoadCallback: RewardedAdLoadCallback(
+      rewardedAdLoadCallback: RewardedAdLoadCallback(
         onAdLoaded: (ad) {
           ad.fullScreenContentCallback = FullScreenContentCallback(
             onAdDismissedFullScreenContent: (ad) {

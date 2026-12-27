@@ -1,6 +1,9 @@
 import 'dart:async';
 import 'package:in_app_purchase/in_app_purchase.dart';
 
+export 'package:in_app_purchase/in_app_purchase.dart'
+    show ProductDetails, PurchaseDetails;
+
 // Wraps in_app_purchase. Receipt verification must happen on the backend in
 // production (see the security checklist in the README) before premium is
 // granted to a user.
@@ -13,7 +16,7 @@ class PurchaseService {
   StreamSubscription<List<PurchaseDetails>>? _subscription;
 
   Future<void> init() async {
-    _subscription = _iap.purchaseUpdated.listen((purchases) async {
+    _subscription = _iap.purchaseStream.listen((purchases) async {
       for (final purchase in purchases) {
         if (purchase.status == PurchaseStatus.purchased ||
             purchase.status == PurchaseStatus.restored) {
@@ -32,8 +35,11 @@ class PurchaseService {
     return response.productDetails;
   }
 
-  Future<void> buy(ProductDetails product) =>
-      _iap.buyNonConsumable(productDetails: product);
+  Future<void> buy(ProductDetails product) async {
+    await _iap.buyNonConsumable(
+      purchaseParam: PurchaseParam(product: product),
+    );
+  }
 
   Future<void> restore() => _iap.restorePurchases();
 
