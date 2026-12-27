@@ -11,7 +11,7 @@ class TermsScreen extends ConsumerWidget {
     final termsUrl = ref.watch(configProvider).config?.app.termsUrl;
     return Scaffold(
       appBar: AppBar(title: const Text('Terms of Service')),
-      body: const ListView(
+      body: ListView(
         padding: EdgeInsets.all(16),
         children: [
           Text(

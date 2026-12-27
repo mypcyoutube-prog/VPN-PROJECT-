@@ -15,7 +15,7 @@ class AuthRepository {
     var deviceId = await _storage.read(StorageKeys.deviceId);
     if (deviceId == null) {
       deviceId = _uuid.v4();
-      await _storage.write(key: StorageKeys.deviceId, value: deviceId);
+      await _storage.write(StorageKeys.deviceId, deviceId);
     }
     return deviceId;
   }

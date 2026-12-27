@@ -3,7 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/constants/api_endpoints.dart';
 import '../../core/network/api_client.dart';
 import '../servers/providers/server_provider.dart';
-import 'vpn_service.dart';
+import 'vpn_service.dart' if (dart.library.html) 'vpn_service_web.dart';
 import 'vpn_status.dart';
 
 final vpnServiceProvider = Provider<VpnService>((ref) => VpnPluginService());

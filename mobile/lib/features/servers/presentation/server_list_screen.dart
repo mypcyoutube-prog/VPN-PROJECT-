@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shimmer/shimmer.dart';
 import '../../../core/theme/app_colors.dart';
-import '../../ads/ad_service.dart';
+import '../../ads/ad_service.dart' if (dart.library.html) '../../ads/ad_service_web.dart';
 import '../../premium/providers/premium_provider.dart';
 import '../data/server_model.dart';
 import '../providers/server_provider.dart';

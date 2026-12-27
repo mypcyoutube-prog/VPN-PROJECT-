@@ -1,10 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:in_app_purchase/in_app_purchase.dart';
 import '../../../core/network/api_client.dart';
 import '../data/plan_model.dart';
 import '../data/plan_repository.dart';
-import '../purchase_service.dart';
+import '../purchase_service.dart' if (dart.library.html) '../purchase_service_web.dart';
 import '../providers/premium_provider.dart';
 
 final planRepositoryProvider = Provider<PlanRepository>(
