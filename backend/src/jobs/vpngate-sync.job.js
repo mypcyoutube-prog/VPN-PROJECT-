@@ -4,8 +4,6 @@ const { parseVpnGateCsv } = require('../utils/csvParser');
 const logger = require('../utils/logger').createLogger('job:vpngate-sync');
 
 // VPN Gate public servers use the well-known auth "vpn"/"vpn".
-// The stored config is a template; for production use the official .ovpn
-// (with certificates) or paste full configs into MANUAL servers.
 function buildOpenVpnConfig(server) {
   return [
     'client',
@@ -66,6 +64,7 @@ async function syncVpnGateSource(source) {
         country: server.country,
         countryCode: server.countryCode,
         port: server.port,
+        config: server.config || buildOpenVpnConfig(server),
         protocol: server.protocol,
         latencyMs: server.latencyMs,
         speedMbps: server.speedMbps,
@@ -77,7 +76,7 @@ async function syncVpnGateSource(source) {
         ip: server.ip,
         port: server.port,
         protocol: server.protocol,
-        config: buildOpenVpnConfig(server),
+        config: server.config || buildOpenVpnConfig(server),
         username: 'vpn',
         password: 'vpn',
         tier: 'FREE',

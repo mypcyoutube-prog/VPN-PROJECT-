@@ -21,7 +21,7 @@ const envSchema = z.object({
   REDIS_ENABLED: z.string().default('false').transform((value) => value === 'true'),
   REDIS_URL: z.string().url().default('redis://localhost:6379'),
   CORS_ORIGIN: z.string().default('http://localhost:5173'),
-  VPN_GATE_CSV_URL: z.string().url().default('http://www.vpngate.net/api/csv/'),
+  VPN_GATE_CSV_URL: z.string().url().default('https://www.vpngate.net/api/iphone/'),
   // 0 disables the filter.
   VPN_GATE_MIN_SPEED_MBPS: z.coerce.number().min(0).default(0),
   VPN_GATE_MAX_PING_MS: z.coerce.number().min(0).default(0),
